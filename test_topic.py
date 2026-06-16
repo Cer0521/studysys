@@ -8,8 +8,10 @@ django.setup()
 from quizzes.services import QuizGenerationService
 from accounts.models import User
 
+from asgiref.sync import sync_to_async
+
 async def test():
-    user = User.objects.first()
+    user = await sync_to_async(User.objects.first)()
     if not user:
         print('No user')
         return
