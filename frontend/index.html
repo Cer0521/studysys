@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyTime</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Landing / Auth Views -->
+        <main id="auth-view" class="view active-view">
+            <div class="glass-panel auth-panel">
+                <div class="logo-container">
+                    <div class="logo-icon"></div>
+                    <h1>StudyTime</h1>
+                </div>
+                
+                <div id="login-section">
+                    <h2>Welcome Back</h2>
+                    <p class="subtitle">Log in to continue your learning journey.</p>
+                    <form id="login-form">
+                        <div class="input-group">
+                            <label for="login-email">Email</label>
+                            <input type="email" id="login-email" required placeholder="demo@studytime.app">
+                        </div>
+                        <div class="input-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" required placeholder="••••••••">
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Log In</button>
+                        </div>
+                        <div class="form-footer">
+                            <p>Don't have an account? <a href="#" id="show-register">Register</a></p>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="register-section" style="display: none;">
+                    <h2>Create Account</h2>
+                    <p class="subtitle">Join StudyTime today.</p>
+                    <form id="register-form">
+                        <div class="input-group">
+                            <label for="reg-name">Full Name</label>
+                            <input type="text" id="reg-name" required placeholder="John Doe">
+                        </div>
+                        <div class="input-group">
+                            <label for="reg-email">Email</label>
+                            <input type="email" id="reg-email" required placeholder="you@example.com">
+                        </div>
+                        <div class="input-group">
+                            <label for="reg-password">Password</label>
+                            <input type="password" id="reg-password" required placeholder="••••••••">
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Register</button>
+                        </div>
+                        <div class="form-footer">
+                            <p>Already have an account? <a href="#" id="show-login">Log In</a></p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Ambient Background elements -->
+            <div class="ambient-blob blob-1"></div>
+            <div class="ambient-blob blob-2"></div>
+        </main>
+
+        <!-- Main Authenticated Layout -->
+        <div id="main-layout" class="view">
+            <nav class="navbar glass-navbar">
+                <div class="nav-brand">
+                    <div class="logo-icon small"></div>
+                    <span>StudyTime</span>
+                </div>
+                <div class="nav-links">
+                    <a href="#" class="nav-link active" data-target="dashboard">Dashboard</a>
+                    <a href="#" class="nav-link" data-target="quizzes">Quizzes</a>
+                    <a href="#" class="nav-link" data-target="flashcards">Flashcards</a>
+                </div>
+                <div class="nav-actions">
+                    <button id="logout-btn" class="btn btn-secondary btn-sm">Log Out</button>
+                </div>
+            </nav>
+
+            <main id="dashboard-view" class="sub-view active-sub-view">
+                <div class="dashboard-content">
+                    <header class="dashboard-header">
+                        <h2>Dashboard</h2>
+                        <p>Overview of your study statistics</p>
+                    </header>
+
+                    <div class="stats-grid" id="stats-container">
+                        <div class="stat-card glass-panel skeleton"></div>
+                        <div class="stat-card glass-panel skeleton"></div>
+                        <div class="stat-card glass-panel skeleton"></div>
+                    </div>
+                    
+                    <div class="dashboard-actions">
+                        <div class="action-card glass-panel">
+                            <h3>Quizzes</h3>
+                            <p>Generate new quizzes with AI or create them manually.</p>
+                            <button id="dash-btn-quizzes" class="btn btn-primary mt-2">Go to Quizzes</button>
+                        </div>
+                        <div class="action-card glass-panel">
+                            <h3>Flashcards</h3>
+                            <p>Review your flashcard sets and improve retention.</p>
+                            <button id="dash-btn-flashcards" class="btn btn-primary mt-2">Go to Flashcards</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="ambient-blob blob-3"></div>
+            </main>
+
+            <main id="quizzes-view" class="sub-view" style="display: none;">
+                <div class="dashboard-content">
+                    <header class="dashboard-header flex-between">
+                        <div>
+                            <h2>Quizzes</h2>
+                            <p>Manage your created quizzes</p>
+                        </div>
+                        <button class="btn btn-primary" id="create-quiz-btn">+ New Quiz</button>
+                    </header>
+                    <div class="list-grid" id="quizzes-container">
+                        <div class="empty-state glass-panel">Loading quizzes...</div>
+                    </div>
+                </div>
+            </main>
+
+            <main id="flashcards-view" class="sub-view" style="display: none;">
+                <div class="dashboard-content">
+                    <header class="dashboard-header flex-between">
+                        <div>
+                            <h2>Flashcards</h2>
+                            <p>Review your flashcard sets</p>
+                        </div>
+                        <button class="btn btn-primary" id="create-flashcards-btn">+ New Set</button>
+                    </header>
+                    <div class="list-grid" id="flashcards-container">
+                        <div class="empty-state glass-panel">Loading flashcards...</div>
+                    </div>
+                </div>
+            </main>
+
+            <main id="quiz-take-view" class="sub-view" style="display: none;">
+                <div class="dashboard-content">
+                    <header class="dashboard-header flex-between">
+                        <div class="header-left">
+                            <button class="btn btn-secondary" onclick="showView('quizzes')">← Back</button>
+                            <div class="ml-1">
+                                <h2 id="qt-title">Quiz Title</h2>
+                                <p id="qt-progress">Question 1 of 10</p>
+                            </div>
+                        </div>
+                    </header>
+                    
+                    <div class="quiz-container glass-panel mt-2" id="qt-question-container">
+                        <h3 id="qt-question-text" class="mb-2">Question text goes here?</h3>
+                        <div id="qt-options" class="options-grid">
+                            <!-- Options rendered dynamically -->
+                        </div>
+                        
+                        <div class="flex-between mt-2">
+                            <button id="qt-prev-btn" class="btn btn-secondary" disabled>Previous</button>
+                            <button id="qt-next-btn" class="btn btn-primary">Next</button>
+                            <button id="qt-submit-btn" class="btn btn-success" style="display: none;">Submit Quiz</button>
+                        </div>
+                    </div>
+
+                    <div class="quiz-container glass-panel mt-2" id="qt-results-container" style="display: none; text-align: center;">
+                        <h2 class="mb-1">Quiz Completed!</h2>
+                        <div class="score-circle mb-2">
+                            <span id="qt-score-text">0/10</span>
+                        </div>
+                        <p id="qt-score-message" class="mb-2">Great job!</p>
+                        <button class="btn btn-primary" onclick="showView('quizzes')">Back to Quizzes</button>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Flashcard Study View -->
+            <main id="flashcard-study-view" class="sub-view" style="display: none;">
+                <div class="dashboard-content">
+                    <header class="dashboard-header flex-between">
+                        <div class="header-left">
+                            <button class="btn btn-secondary" onclick="showView('flashcards')">← Back</button>
+                            <div class="ml-1">
+                                <h2 id="fc-title">Flashcard Set</h2>
+                                <p id="fc-progress">Card 1 of 10</p>
+                            </div>
+                        </div>
+                    </header>
+                    
+                    <div class="flashcard-container mt-2">
+                        <div class="flashcard" id="fc-card" onclick="flipCard()">
+                            <div class="flashcard-inner" id="fc-inner">
+                                <div class="flashcard-front glass-panel flex-center">
+                                    <h3 id="fc-front-text">Front Text</h3>
+                                </div>
+                                <div class="flashcard-back glass-panel flex-center">
+                                    <h3 id="fc-back-text">Back Text</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex-between mt-2 flashcard-controls">
+                            <button id="fc-prev-btn" class="btn btn-secondary">← Previous</button>
+                            <p class="hint-text text-sm">Click card to flip</p>
+                            <button id="fc-next-btn" class="btn btn-primary">Next →</button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        
+        <!-- Modals -->
+        <div id="modal-overlay" class="modal-overlay" style="display: none;">
+            
+            <!-- Generate Quiz Modal -->
+            <div id="quiz-modal" class="modal-content glass-panel" style="display: none;">
+                <div class="modal-header">
+                    <h2>Generate Quiz</h2>
+                    <button class="close-modal-btn" data-modal="quiz-modal">&times;</button>
+                </div>
+                <form id="generate-quiz-form">
+                    <div class="input-group">
+                        <label for="quiz-title">Quiz Title</label>
+                        <input type="text" id="quiz-title" required placeholder="E.g., Biology Chapter 4">
+                    </div>
+                    <div class="input-group">
+                        <label for="quiz-count">Number of Questions</label>
+                        <input type="number" id="quiz-count" required min="1" max="20" value="5">
+                    </div>
+                    <div class="input-group">
+                        <label for="quiz-document">Upload Document (PDF/TXT)</label>
+                        <input type="file" id="quiz-document" required accept=".pdf,.txt">
+                    </div>
+                    <div class="form-actions mt-2">
+                        <button type="button" class="btn btn-secondary close-modal-btn" data-modal="quiz-modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary" id="submit-quiz-btn">Generate AI Quiz</button>
+                    </div>
+                </form>
+                
+                <div id="quiz-loading" class="loading-state" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Gemini is reading your document and generating questions... this may take up to a minute!</p>
+                </div>
+            </div>
+
+            <!-- Generate Flashcards Modal -->
+            <div id="flashcards-modal" class="modal-content glass-panel" style="display: none;">
+                <div class="modal-header">
+                    <h2>Generate Flashcards</h2>
+                    <button class="close-modal-btn" data-modal="flashcards-modal">&times;</button>
+                </div>
+                <form id="generate-flashcards-form">
+                    <div class="input-group">
+                        <label for="fc-title">Set Title (Optional)</label>
+                        <input type="text" id="fc-title" placeholder="E.g., French Vocabulary">
+                    </div>
+                    <div class="input-group">
+                        <label for="fc-topic">Topic to Generate From</label>
+                        <input type="text" id="fc-topic" required placeholder="E.g., Causes of World War 2">
+                    </div>
+                    <div class="input-group">
+                        <label for="fc-count">Number of Cards</label>
+                        <input type="number" id="fc-count" required min="1" max="50" value="10">
+                    </div>
+                    <div class="form-actions mt-2">
+                        <button type="button" class="btn btn-secondary close-modal-btn" data-modal="flashcards-modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary" id="submit-fc-btn">Generate AI Flashcards</button>
+                    </div>
+                </form>
+
+                <div id="fc-loading" class="loading-state" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Generating flashcards... please wait!</p>
+                </div>
+            </div>
+            
+        </div>
+        
+        <!-- Toast Notifications -->
+        <div id="toast-container"></div>
+    </div>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# ── StudyTime (Django + DRF) — Python dependencies ───────────────────────────
+# Install with:  pip install -r requirements.txt
+
+Django>=5.0,<5.2
+djangorestframework==3.17.1
+djangorestframework-simplejwt==5.5.1
+drf-spectacular==0.29.0
+django-cors-headers==4.9.0
+python-dotenv==1.2.2
+httpx==0.28.1
+
+# ── Production database driver (MySQL) ───────────────────────────────────────
+# Uncomment ONE of the following for a MySQL deployment (see DEPLOYMENT_GUIDE.md).
+# mysqlclient is fastest but needs system build deps (libmysqlclient-dev);
+# PyMySQL is pure-python and easier to install.
+# mysqlclient==2.2.7
+# PyMySQL==1.1.1
+
+# ── Production WSGI/ASGI server + static files (recommended) ─────────────────
+# gunicorn==23.0.0
+# uvicorn==0.34.0
+# whitenoise==6.9.0
